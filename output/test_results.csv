@@ -1,0 +1,13 @@
+test_id,test_case,expected,observed,pass_fail,evidence
+T01,Normal input (24 practice rows),rows=24 normal=11 alarm=13 range=0 missing=0 invalid=0 gaps=0 timing=0,rows=24 normal=11 alarm=13 range=0 missing=0 invalid=0 gaps=0 timing=0,PASS,output/test_log.txt (T01); output/T01_output.csv
+T02,Missing or empty input: 0-byte file,error=empty_file,error=empty_file,PASS,output/test_log.txt (T02)
+T03,"Constraint violation: values -1, 101, 9999",rows=3 normal=0 alarm=0 range=3 missing=0 invalid=0 gaps=0 timing=0,rows=3 normal=0 alarm=0 range=3 missing=0 invalid=0 gaps=0 timing=0,PASS,output/test_log.txt (T03); output/T03_output.csv
+T04,Header with no samples,error=no_samples,error=no_samples,PASS,output/test_log.txt (T04); output/T04_output.csv
+T05,Empty value field,rows=3 normal=2 alarm=0 range=0 missing=1 invalid=0 gaps=0 timing=0,rows=3 normal=2 alarm=0 range=0 missing=1 invalid=0 gaps=0 timing=0,PASS,output/test_log.txt (T05); output/T05_output.csv
+T06,Two hourly samples absent,rows=3 normal=3 alarm=0 range=0 missing=0 invalid=0 gaps=2 timing=0,rows=3 normal=3 alarm=0 range=0 missing=0 invalid=0 gaps=2 timing=0,PASS,output/test_log.txt (T06); output/T06_output.csv
+T07,"Boundaries 0, 100, equal and above threshold",rows=4 normal=3 alarm=1 range=0 missing=0 invalid=0 gaps=0 timing=0,rows=4 normal=3 alarm=1 range=0 missing=0 invalid=0 gaps=0 timing=0,PASS,output/test_log.txt (T07); output/T07_output.csv
+T08,Non-numeric values,rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0,rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0,PASS,output/test_log.txt (T08); output/T08_output.csv
+T09,"Unknown sensor/status, bad threshold",rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0,rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0,PASS,output/test_log.txt (T09); output/T09_output.csv
+T10,Duplicate timestamp,rows=2 normal=1 alarm=0 range=0 missing=0 invalid=1 gaps=0 timing=1,rows=2 normal=1 alarm=0 range=0 missing=0 invalid=1 gaps=0 timing=1,PASS,output/test_log.txt (T10); output/T10_output.csv
+T11,Wrong header,error=bad_header,error=bad_header,PASS,output/test_log.txt (T11)
+T12,Input file does not exist,error=cannot_open,error=cannot_open,PASS,output/test_log.txt (T12)

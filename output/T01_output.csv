@@ -1,0 +1,25 @@
+line,sample_id,result,reason,missing_before
+2,SAMPLE-0001,NORMAL,within limits,0
+3,SAMPLE-0002,NORMAL,within limits,0
+4,SAMPLE-0003,ALARM,value above threshold,0
+5,SAMPLE-0004,ALARM,value above threshold,0
+6,SAMPLE-0005,NORMAL,within limits,0
+7,SAMPLE-0006,NORMAL,within limits,0
+8,SAMPLE-0007,ALARM,value above threshold,0
+9,SAMPLE-0008,ALARM,value above threshold,0
+10,SAMPLE-0009,ALARM,value above threshold,0
+11,SAMPLE-0010,NORMAL,within limits,0
+12,SAMPLE-0011,NORMAL,within limits,0
+13,SAMPLE-0012,ALARM,value above threshold,0
+14,SAMPLE-0013,NORMAL,within limits,0
+15,SAMPLE-0014,ALARM,value above threshold,0
+16,SAMPLE-0015,ALARM,value above threshold,0
+17,SAMPLE-0016,NORMAL,within limits,0
+18,SAMPLE-0017,NORMAL,within limits,0
+19,SAMPLE-0018,ALARM,value above threshold,0
+20,SAMPLE-0019,ALARM,value above threshold,0
+21,SAMPLE-0020,NORMAL,within limits,0
+22,SAMPLE-0021,ALARM,value above threshold,0
+23,SAMPLE-0022,NORMAL,within limits,0
+24,SAMPLE-0023,ALARM,value above threshold,0
+25,SAMPLE-0024,ALARM,value above threshold,0

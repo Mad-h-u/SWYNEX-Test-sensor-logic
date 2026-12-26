@@ -1,0 +1,73 @@
+T01 Normal input (24 practice rows)
+  input:    data/practice-data.csv
+  expected: rows=24 normal=11 alarm=13 range=0 missing=0 invalid=0 gaps=0 timing=0 (exit 0)
+  observed: rows=24 normal=11 alarm=13 range=0 missing=0 invalid=0 gaps=0 timing=0 (exit 0)
+  PASS
+
+T02 Missing or empty input: 0-byte file
+  input:    tests/inputs/empty_file.csv
+  expected: error=empty_file (exit 1)
+  observed: error=empty_file (exit 1)
+  PASS
+
+T03 Constraint violation: values -1, 101, 9999
+  input:    tests/inputs/out_of_range.csv
+  expected: rows=3 normal=0 alarm=0 range=3 missing=0 invalid=0 gaps=0 timing=0 (exit 0)
+  observed: rows=3 normal=0 alarm=0 range=3 missing=0 invalid=0 gaps=0 timing=0 (exit 0)
+  PASS
+
+T04 Header with no samples
+  input:    tests/inputs/header_only.csv
+  expected: error=no_samples (exit 1)
+  observed: error=no_samples (exit 1)
+  PASS
+
+T05 Empty value field
+  input:    tests/inputs/missing_value.csv
+  expected: rows=3 normal=2 alarm=0 range=0 missing=1 invalid=0 gaps=0 timing=0 (exit 0)
+  observed: rows=3 normal=2 alarm=0 range=0 missing=1 invalid=0 gaps=0 timing=0 (exit 0)
+  PASS
+
+T06 Two hourly samples absent
+  input:    tests/inputs/missing_sample.csv
+  expected: rows=3 normal=3 alarm=0 range=0 missing=0 invalid=0 gaps=2 timing=0 (exit 0)
+  observed: rows=3 normal=3 alarm=0 range=0 missing=0 invalid=0 gaps=2 timing=0 (exit 0)
+  PASS
+
+T07 Boundaries 0, 100, equal and above threshold
+  input:    tests/inputs/boundaries.csv
+  expected: rows=4 normal=3 alarm=1 range=0 missing=0 invalid=0 gaps=0 timing=0 (exit 0)
+  observed: rows=4 normal=3 alarm=1 range=0 missing=0 invalid=0 gaps=0 timing=0 (exit 0)
+  PASS
+
+T08 Non-numeric values
+  input:    tests/inputs/non_numeric.csv
+  expected: rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0 (exit 0)
+  observed: rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0 (exit 0)
+  PASS
+
+T09 Unknown sensor/status, bad threshold
+  input:    tests/inputs/bad_fields.csv
+  expected: rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0 (exit 0)
+  observed: rows=3 normal=0 alarm=0 range=0 missing=0 invalid=3 gaps=0 timing=0 (exit 0)
+  PASS
+
+T10 Duplicate timestamp
+  input:    tests/inputs/duplicate_time.csv
+  expected: rows=2 normal=1 alarm=0 range=0 missing=0 invalid=1 gaps=0 timing=1 (exit 0)
+  observed: rows=2 normal=1 alarm=0 range=0 missing=0 invalid=1 gaps=0 timing=1 (exit 0)
+  PASS
+
+T11 Wrong header
+  input:    tests/inputs/bad_header.csv
+  expected: error=bad_header (exit 1)
+  observed: error=bad_header (exit 1)
+  PASS
+
+T12 Input file does not exist
+  input:    tests/inputs/nope.csv
+  expected: error=cannot_open (exit 1)
+  observed: error=cannot_open (exit 1)
+  PASS
+
+12/12 passed
